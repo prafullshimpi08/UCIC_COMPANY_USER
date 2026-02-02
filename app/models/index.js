@@ -66,7 +66,14 @@ sequelize.authenticate()
     console.error('Unable to connect to the database:', error.message);
   })
 
-sequelize.sync({ force: false, alter: false, logging: false })
+const syncOptions = { force: false, alter: false, logging: false };
+
+// In development/local environments, allow Sequelize to alter tables to match models
+if (env === 'development' || process.env.ENVIRONMENT === 'local') {
+  syncOptions.alter = true;
+}
+
+sequelize.sync(syncOptions)
   .then(() => {
     console.log(`DB_NAME & tables created!`);
   }).catch((error) => {

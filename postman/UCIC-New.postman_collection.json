@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "UCIC-New API",
+    "_postman_id": "ucic-new-collection",
+    "description": "Collection for UCIC new endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List UCICs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/v1/ucic_new/", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new",""] }
+      }
+    },
+    {
+      "name": "Create UCIC - Individual",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerType\": \"INDIVIDUAL\",\n  \"fullName\": \"John Doe\",\n  \"dob\": \"1990-01-01\",\n  \"gender\": \"M\",\n  \"mobile\": \"9999999999\",\n  \"email\": \"john@example.com\",\n  \"pan\": \"ABCDE1234F\",\n  \"aadhaar\": \"123412341234\",\n  \"applicationId\": \"APP001\",\n  \"role\": \"BORROWER\",\n  \"loanAmount\": 100000,\n  \"loanType\": \"HOME\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/v1/ucic_new/create", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new","create"] }
+      }
+    },
+    {
+      "name": "Create UCIC - Non Individual",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"customerType\": \"NON_INDIVIDUAL\",\n  \"orgName\": \"Acme Corp\",\n  \"contactPerson\": \"Alice\",\n  \"pan\": \"PAN12345\",\n  \"gst\": \"GST12345\",\n  \"applicationId\": \"APP002\",\n  \"role\": \"BORROWER\",\n  \"loanAmount\": 500000,\n  \"loanType\": \"BUSINESS\"\n}" },
+        "url": { "raw": "{{baseUrl}}/v1/ucic_new/create", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new","create"] }
+      }
+    },
+    {
+      "name": "Get Reviews",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/v1/ucic_new/review", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new","review"] } }
+    },
+    {
+      "name": "Review Action - Approve",
+      "request": { "method": "POST", "header": [], "url": { "raw": "{{baseUrl}}/v1/ucic_new/review/{{roleId}}/approve", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new","review","{{roleId}}","approve"] } }
+    },
+    {
+      "name": "Merge UCIC",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"oldUcicId\": 1,\n  \"newUcicId\": 2\n}" },
+        "url": { "raw": "{{baseUrl}}/v1/ucic_new/merge", "host": ["{{baseUrl}}"], "path": ["v1","ucic_new","merge"] }
+      }
+    }
+  ]
+}

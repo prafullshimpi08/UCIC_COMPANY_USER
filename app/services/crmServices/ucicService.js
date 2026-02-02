@@ -2,63 +2,182 @@ const httpStatus = require("http-status");
 const db = require("../../models").sequelize
 const commonService = require("../common");
 
-
-// const BasicInfo = async (body, loginDetails, transaction) => {
+// const createUcic = async (body, transaction) => {
 //   try {
-//     console.log('DB MODELS >>', Object.keys(db)); 
-// const UcicManage = db['ucic_manage'];
+//     const UcicManage = db.models.ucic_manage;
 
 //     const payload = {
-//       company_name: body.company_name,
-//       company_type: body.company_type,
-//       registration_number: body.registration_number,
-//       pan_number: body.pan_number,
-//       gst_number: body.gst_number,
-//       status: 'DRAFT', 
-//     };
+//   company_name: body.company_name,
+//   company_type: body.company_type,
+//   registration_number: body.registration_number,
+//   pan_number: body.pan_number,
+//   gst_number: body.gst_number,
+//   status: "DRAFT"
+// };
 
-//     const company = await commonService.create(UcicManage, payload, transaction);
+//     const ucic = await commonService.create(UcicManage, payload, transaction);
 
-//     if (!company) {
+//     if (!ucic) {
 //       return {
 //         error: true,
-//         msgCode: 'COMPANY_NOT_CREATED',
+//         msgCode: "UCIC_NOT_CREATED",
 //         status: httpStatus.SERVICE_UNAVAILABLE
 //       };
 //     }
 
 //     return {
 //       error: false,
-//       msgCode: 'COMPANY_BASICINFO_CREATED',
-//       data: company,
+//       msgCode: "UCIC_CREATED_SUCCESSFULLY",
+//       data: ucic,
 //       status: httpStatus.CREATED
 //     };
-
 //   } catch (err) {
-//     console.error('🚀 BasicInfo Service Error:', err);
+//     console.error("🚀 createUcic error:", err);
 //     return {
 //       error: true,
-//       msgCode: 'COMPANY_BASICINFO_FAILED',
+//       msgCode: "UCIC_CREATE_FAILED",
 //       status: httpStatus.INTERNAL_SERVER_ERROR
 //     };
 //   }
 // };
 
-const createUcic = async (body, transaction) => {
+// const updateUcicContact = async (ucicId, body, transaction) => {
+//   try {
+//     const UcicManage = db.models.ucic_manage;
+
+//     const payload = {
+//   contact_person: body.contact_person,
+//   designation: body.designation,
+//   email: body.email,
+//   phone: body.phone,
+//   address: body.address,
+//   state: body.state,
+//   city: body.city,
+//   pincode: body.pincode
+// };
+
+
+//     const condition = { id: ucicId };
+
+//     const result = await commonService.updateData(
+//       UcicManage,
+//       payload,
+//       condition,
+//       transaction
+//     );
+
+//     if (!result || result[0] === 0) {
+//       return {
+//         error: true,
+//         msgCode: "UCIC_NOT_FOUND",
+//         status: httpStatus.NOT_FOUND
+//       };
+//     }
+
+//     return {
+//       error: false,
+//       msgCode: "UCIC_CONTACT_UPDATED_SUCCESSFULLY",
+//       status: httpStatus.OK
+//     };
+//   } catch (err) {
+//     console.error("🚀 updateUcicContact error:", err);
+//     return {
+//       error: true,
+//       msgCode: "UCIC_CONTACT_UPDATE_FAILED",
+//       status: httpStatus.INTERNAL_SERVER_ERROR
+//     };
+//   }
+// };
+
+
+// const updateUcicBusiness = async (ucicId, body, transaction) => {
+//   try {
+//     const UcicManage = db.models.ucic_manage;
+
+//     const payload = {
+//   ucic: body.ucic,
+//   business_type: body.business_type,
+//   business_description: body.business_description,
+//   annual_turnover_cr: body.annual_turnover_cr,
+//   employee_count: body.employee_count,
+//   bank_name: body.bank_name,
+//   account_number: body.account_number,
+//   ifsc_code: body.ifsc_code
+// };
+
+//     const condition = { id: ucicId };
+
+//     const result = await commonService.updateData(
+//       UcicManage,
+//       payload,
+//       condition,
+//       transaction
+//     );
+
+//     if (!result || result[0] === 0) {
+//       return {
+//         error: true,
+//         msgCode: "UCIC_NOT_FOUND",
+//         status: httpStatus.NOT_FOUND
+//       };
+//     }
+
+//     return {
+//       error: false,
+//       msgCode: "UCIC_BUSINESS_UPDATED_SUCCESSFULLY",
+//       status: httpStatus.OK
+//     };
+//   } catch (err) {
+//     console.error("🚀 updateUcicBusiness error:", err);
+//     return {
+//       error: true,
+//       msgCode: "UCIC_BUSINESS_UPDATE_FAILED",
+//       status: httpStatus.INTERNAL_SERVER_ERROR
+//     };
+//   }
+// };
+
+
+const createUcic = async (body, loginDetails, transaction) => {
   try {
     const UcicManage = db.models.ucic_manage;
 
-    const payload = {
-  company_name: body.company_name,
-  company_type: body.company_type,
-  registration_number: body.registration_number,
-  pan_number: body.pan_number,
-  gst_number: body.gst_number,
-  status: "DRAFT"
-};
+    const ucicPayload = {
+      // COMPANY
+      company_name: body.company_name,
+      company_type: body.company_type,
+      registration_number: body.registration_number,
+      pan_number: body.pan_number,
+      gst_number: body.gst_number,
 
+      // CONTACT
+      contact_person: body.contact_person,
+      designation: body.designation,
+      email: body.email,
+      phone: body.phone,
+      address: body.address,
+      city: body.city,
+      state: body.state,
+      pincode: body.pincode,
 
-    const ucic = await commonService.create(UcicManage, payload, transaction);
+      // BUSINESS
+      ucic: body.ucic,
+      business_type: body.business_type,
+      business_description: body.business_description,
+      annual_turnover_cr: body.annual_turnover_cr,
+      employee_count: body.employee_count,
+
+      // BANK
+      bank_name: body.bank_name,
+      account_number: body.account_number,
+      ifsc_code: body.ifsc_code,
+
+      // STATUS
+      status: body.status || "DRAFT",
+      customer_type: body.customer_type || "Individual"
+    };
+
+    const ucic = await UcicManage.create(ucicPayload, { transaction });
 
     if (!ucic) {
       return {
@@ -74,6 +193,7 @@ const createUcic = async (body, transaction) => {
       data: ucic,
       status: httpStatus.CREATED
     };
+
   } catch (err) {
     console.error("🚀 createUcic error:", err);
     return {
@@ -85,126 +205,6 @@ const createUcic = async (body, transaction) => {
 };
 
 
-// const ContactInfo = async (body, loginDetails, transaction) => {
-//   try {
-// const UcicManage = db['ucic_manage']; 
-//     const { id, contact_person, designation, email, phone, address, city, state, pincode } = body;
-
-//     if (!id) return { error: true, msgCode: "ID_REQUIRED", status: 400 };
-
-//     const existing = await commonService.findByCondition(UcicManage, { id });
-//     if (!existing) return { error: true, msgCode: "RECORD_NOT_FOUND", status: 404 };
-
-//     const updatePayload = { contact_person, designation, email, phone, address, city, state, pincode };
-
-//     const updatedCount = await commonService.updateData(UcicManage, updatePayload, { id }, transaction);
-//     if (!updatedCount) return { error: true, msgCode: "CONTACTINFO_UPDATE_FAILED", status: 500 };
-
-//     const updatedRow = await commonService.findByCondition(UcicManage, { id });
-
-//     return { error: false, msgCode: "CONTACTINFO_UPDATED_SUCCESSFULLY", data: updatedRow, status: 200 };
-//   } catch (err) {
-//     console.error("🚀 ContactInfo Service Error:", err);
-//     return { error: true, msgCode: "CONTACTINFO_UPDATE_FAILED", status: 500 };
-//   }
-// };
-
-const updateUcicContact = async (ucicId, body, transaction) => {
-  try {
-    const UcicManage = db.models.ucic_manage;
-
-    const payload = {
-  contact_person: body.contact_person,
-  designation: body.designation,
-  email: body.email,
-  phone: body.phone,
-  address: body.address,
-  state: body.state,
-  city: body.city,
-  pincode: body.pincode
-};
-
-
-    const condition = { id: ucicId };
-
-    const result = await commonService.updateData(
-      UcicManage,
-      payload,
-      condition,
-      transaction
-    );
-
-    if (!result || result[0] === 0) {
-      return {
-        error: true,
-        msgCode: "UCIC_NOT_FOUND",
-        status: httpStatus.NOT_FOUND
-      };
-    }
-
-    return {
-      error: false,
-      msgCode: "UCIC_CONTACT_UPDATED_SUCCESSFULLY",
-      status: httpStatus.OK
-    };
-  } catch (err) {
-    console.error("🚀 updateUcicContact error:", err);
-    return {
-      error: true,
-      msgCode: "UCIC_CONTACT_UPDATE_FAILED",
-      status: httpStatus.INTERNAL_SERVER_ERROR
-    };
-  }
-};
-
-
-
-const updateUcicBusiness = async (ucicId, body, transaction) => {
-  try {
-    const UcicManage = db.models.ucic_manage;
-
-    const payload = {
-  ucic: body.ucic,
-  business_type: body.business_type,
-  business_description: body.business_description,
-  annual_turnover_cr: body.annual_turnover_cr,
-  employee_count: body.employee_count,
-  bank_name: body.bank_name,
-  account_number: body.account_number,
-  ifsc_code: body.ifsc_code
-};
-
-    const condition = { id: ucicId };
-
-    const result = await commonService.updateData(
-      UcicManage,
-      payload,
-      condition,
-      transaction
-    );
-
-    if (!result || result[0] === 0) {
-      return {
-        error: true,
-        msgCode: "UCIC_NOT_FOUND",
-        status: httpStatus.NOT_FOUND
-      };
-    }
-
-    return {
-      error: false,
-      msgCode: "UCIC_BUSINESS_UPDATED_SUCCESSFULLY",
-      status: httpStatus.OK
-    };
-  } catch (err) {
-    console.error("🚀 updateUcicBusiness error:", err);
-    return {
-      error: true,
-      msgCode: "UCIC_BUSINESS_UPDATE_FAILED",
-      status: httpStatus.INTERNAL_SERVER_ERROR
-    };
-  }
-};
 
 const createState = async (body, transaction) => {
   try {
@@ -383,16 +383,151 @@ const getAllCities = async (stateId = null) => {
 };
 
 
+const getUcicList = async (queryParams) => {
+  try {
+    const UcicManage = db.models.ucic_manage;
+    const { page = 1, limit = 100, search, id,customerType } = queryParams;
+    const offset = (page - 1) * limit;
+    
+    if (id) {
+      const ucic = await UcicManage.findByPk(id);
+      if (!ucic) {
+        return { error: true, msgCode: "UCIC_NOT_FOUND", status: httpStatus.NOT_FOUND };
+      }
+      return {
+        error: false,
+        msgCode: "UCIC_FETCHED_SUCCESSFULLY",
+        data: ucic,
+        status: httpStatus.OK
+      };
+    }
 
+    let condition = {};
+    if (search) {
+      condition = {
+        [Op.or]: [
+          { company_name: { [Op.like]: `%${search}%` } },
+          { registration_number: { [Op.like]: `%${search}%` } },
+          { pan_number: { [Op.like]: `%${search}%` } }
+        ]
+      };
+    }
+
+    if(customerType) {
+      condition.customer_type = customerType;
+    }
+
+    const order = [['id', 'DESC']];
+
+    console.log(offset)
+
+    const list = await UcicManage.findAndCountAll({
+      where: condition,
+      limit: parseInt(limit),
+      offset: offset,
+      order: order
+      //distinct: true
+    });
+
+    console.log("UCIC LIST >>>", list);
+
+    return {
+      error: false,
+      msgCode: "UCIC_LIST_FETCHED_SUCCESSFULLY",
+      data: list || { count: 0, rows: [] },
+      status: httpStatus.OK
+    };
+  } catch (err) {
+    console.error("🚀 getUcicList error:", err);
+    return { error: true, msgCode: "UCIC_LIST_FETCH_FAILED", status: httpStatus.INTERNAL_SERVER_ERROR };
+  }
+};
+
+
+const getCompanyDashboard = async (queryParams) => {
+  try {
+    const Company = db.models.company;
+    const UcicManage = db.models.ucic_manage;
+    const CompanyImage = db.models.company_image;
+    const { page = 1, limit = 10 } = queryParams;
+    const offset = (page - 1) * limit;
+
+    const includeOptions = [{
+      model: CompanyImage,
+      as: 'images',
+      attributes: ['id', 'image_url', 'image_type', 'public_id']
+    }];
+
+    // const { count, rows } = await Company.findAndCountAll({
+    //   where: { company_status: 'pending' },
+    //   limit: parseInt(limit),
+    //   offset: offset,
+    //   order: [['createdAt', 'DESC']],
+    //   include: includeOptions,
+    //   distinct: true
+    // });
+
+    const totalUCIC = await UcicManage.count({
+    where: { deleted_at: null },
+    distinct: true
+  });
+
+
+
+  const customerTypeCountArray = await UcicManage.findAll({
+    attributes: [
+      'customer_type',
+      [db.Sequelize.fn('COUNT', db.Sequelize.col('id')), 'count']
+    ],
+    where: { deleted_at: null },
+    group: ['customer_type'],
+    raw: true
+  });
+
+  // 👇 default structure (jo bhi types chahiye)
+  const customerTypeCount = {
+    Individual: 0,
+    'Non-Individual': 0,
+    Family: 0
+  };
+
+  // 👇 DB se jo aaya hai usse overwrite kar do
+  customerTypeCountArray.forEach(r => {
+    customerTypeCount[r.customer_type] = Number(r.count);
+  });
+
+
+    //console.log("Pending Companies - count:", totalUCIC, "rows:", rows.length);
+   const countData =  
+   {
+     totalUCIC:totalUCIC,
+      pendingMatchReviews:0,
+      openFraudCases:0,
+      totalExposure:0,
+      customerTypeCount
+    };
+    return {
+      error: false,
+      msgCode: "COMPANY_DASHBOARD_FETCHED_SUCCESSFULLY",
+      data: countData,
+      status: httpStatus.OK
+    };
+  } catch (err) {
+    console.error("🚀 getCompanyDashboard error:", err);
+    return { error: true, msgCode: "COMPANY_DASHBOARD_FETCH_FAILED", status: httpStatus.INTERNAL_SERVER_ERROR };
+  }
+};
 
 module.exports = {
   createUcic,
-  updateUcicContact,
-  updateUcicBusiness,
+  // updateUcicContact,
+  // updateUcicBusiness,
   createState,
   updateState,
   getAllStates,
   createCity,
   updateCity,
-  getAllCities
+  getAllCities,
+  getUcicList,
+  getCompanyDashboard
 };
