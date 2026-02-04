@@ -14,6 +14,7 @@ const app = require('express')();
 // app.use('/subscription', require('./company/subscription'));
 app.use('/ucic_manage', require('./company/ucic_manage'));
 app.use('/ucic_new', require('./company/ucic_new'));
+app.use('/company_auth', require('./company/companyAuth'));
 // app.use('/ucic_user', require('./ucicManaged/User_Login'))
 
 
