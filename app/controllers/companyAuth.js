@@ -19,9 +19,9 @@ const createCompany = async (req, res) => {
       password
     } = req.body;
 
-    // Basic validation
-    if (!email || !password) {
-      throw { msgCode: 'MISSING_CREDENTIALS', status: 400, message: 'Email and Password are required' };
+    // Basic validation - email required; password optional (default will be applied)
+    if (!email) {
+      throw { msgCode: 'MISSING_CREDENTIALS', status: 400, message: 'Email is required' };
     }
 
     // Check if company exists (optional, based on email or PAN)
@@ -30,8 +30,12 @@ const createCompany = async (req, res) => {
       throw { msgCode: 'COMPANY_EXISTS', status: 400, message: 'Company with this email already exists' };
     }
 
+    // Use provided password or a default password from env
+    const DEFAULT_PASSWORD = process.env.DEFAULT_COMPANY_PASSWORD || 'Password@123';
+    const passwordToUse = password && password.length ? password : DEFAULT_PASSWORD;
+
     // Hash password
-    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+    const hashedPassword = await bcrypt.hash(passwordToUse, SALT_ROUNDS);
 
     const newCompany = await Company.create({
       legal_company_name, trade_name, cin, pan, address,
@@ -42,7 +46,11 @@ const createCompany = async (req, res) => {
 
     await transaction.commit();
 
-    return response.success(req, res, { msgCode: 'COMPANY_CREATED', data: newCompany }, 201);
+    // Do not return password in API response5
+    const companyData = newCompany.toJSON();
+    if (companyData.password) delete companyData.password;
+
+    return response.success(req, res, { msgCode: 'COMPANY_CREATED', data: companyData }, 201);
 
   } catch (err) {
     await transaction.rollback();
